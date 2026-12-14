@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ôn tập 90 câu Trắc nghiệm Sử Đảng · Chọn xong biết đúng/sai ngay</title>
+<style>
+:root{
+  --bg:#f4f6f9;--paper:#ffffff;--ink:#162336;--muted:#64748b;--line:#e2e8f0;
+  --red:#a52a36;--red2:#7c1f29;--tint:#fff2f0;
+  --green:#157347;--greenbg:#e8f7ee;--greenbd:#7bc99f;
+  --bad:#c62828;--badbg:#ffefef;--badbd:#e59494;
+  --shadow:0 6px 24px rgba(22,35,54,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+button,select{font:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.topbar{max-width:1100px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{background:var(--red);color:#fff;font-weight:900;font-size:13px;padding:8px 11px;border-radius:10px;letter-spacing:.3px}
+.title-wrap{flex:1;min-width:180px}
+.title-wrap h1{margin:0;font-size:16px;line-height:1.25}
+.title-wrap small{color:var(--muted);font-size:12px;display:block}
+.back-link{text-decoration:none;font-size:13px;font-weight:650;color:var(--red);background:var(--tint);border:1px solid #f2d2cf;padding:7px 11px;border-radius:9px}
+.wrap{max-width:1100px;margin:auto;padding:16px 14px 48px}
+.controls-bar{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:99px;font-size:13px;font-weight:650}
+.tab.active{background:var(--red);border-color:var(--red);color:#fff}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.stats{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:700}
+.pill{padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:#f8fafc}
+.pill.ok{color:var(--green);background:var(--greenbg);border-color:var(--greenbd)}
+.pill.bad{color:var(--bad);background:var(--badbg);border-color:var(--badbd)}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 12px;border-radius:10px;font-size:13px;font-weight:650}
+.btn:hover:not(:disabled){border-color:#94a3b8}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.primary:hover:not(:disabled){background:var(--red2)}
+.btn.soft{background:var(--tint);color:var(--red);border-color:#f2d2cf}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px;align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.badge{font-size:12px;font-weight:700;color:var(--red);background:var(--tint);border:1px solid #f4d4d1;padding:3px 10px;border-radius:99px}
+.badge.tn{color:#1d4ed8;background:#eff6ff;border-color:#bfdbfe}
+.progress-bar{height:6px;border-radius:99px;background:#e9edf2;overflow:hidden;margin-bottom:16px}
+.progress-fill{height:100%;background:var(--red);transition:width .2s}
+.qtext{font-size:19px;font-weight:750;line-height:1.45;margin:0 0 16px}
+.options{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);line-height:1.45;transition:border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--red);background:#fff9f8}
+.opt .ltr{flex:none;width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#f8fafc;display:grid;place-items:center;font-weight:800;font-size:13px}
+.opt.right{border-color:var(--greenbd);background:var(--greenbg)}
+.opt.right .ltr{background:var(--green);border-color:var(--green);color:#fff}
+.opt.wrong{border-color:var(--badbd);background:var(--badbg)}
+.opt.wrong .ltr{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt:disabled{opacity:1;cursor:default}
+.feedback{margin-top:15px;padding:13px 15px;border-radius:12px;border-left:4px solid var(--green);background:var(--greenbg);font-size:14px}
+.feedback.bad{border-left-color:var(--bad);background:var(--badbg)}
+.feedback strong{display:block;margin-bottom:4px;font-size:15px}
+.nav-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:18px;flex-wrap:wrap}
+.qmap-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.qmap-head h3{margin:0;font-size:15px}
+.qmap{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-height:420px;overflow-y:auto;padding:2px}
+.qdot{height:34px;border-radius:8px;border:1px solid var(--line);background:#f8fafc;color:var(--ink);font-size:12px;font-weight:700}
+.qdot.cur{outline:2px solid var(--red);outline-offset:1px}
+.qdot.ok{background:var(--greenbg);border-color:var(--greenbd);color:var(--green)}
+.qdot.bad{background:var(--badbg);border-color:var(--badbd);color:var(--bad)}
+.empty{text-align:center;padding:32px 16px;color:var(--muted)}
+.hint{font-size:12px;color:var(--muted);margin-top:10px}
+@media(max-width:860px){
+  .grid{grid-template-columns:1fr}
+  .qmap{grid-template-columns:repeat(9,1fr);max-height:220px}
+}
+@media(max-width:480px){
+  .wrap{padding:12px 10px 40px}
+  .card{padding:15px}
+  .qtext{font-size:17px}
+  .opt{padding:11px 11px;font-size:14px}
+  .qmap{grid-template-columns:repeat(6,1fr)}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="logo">90 CÂU</div>
+    <div class="title-wrap">
+      <h1>Trắc nghiệm Sử Đảng · Chọn xong biết đúng/sai ngay</h1>
+      <small>50 câu Mã đề 104 (Link Gemini) + 40 câu Slide ôn tập (file TN)</small>
+    </div>
+    <a class="back-link" href="./index.html">← Study Lab 80/20</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls-bar">
+    <div class="tabs" id="tabs"></div>
+    <div class="toolbar">
+      <div class="stats" id="stats"></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn" id="shuffleBtn" onclick="toggleShuffle()">🔀 Trộn câu: Tắt</button>
+        <button class="btn soft" onclick="resetCurrent()">↺ Làm lại</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card" id="questionBox"></div>
+    <aside class="card" style="padding:16px">
+      <div class="qmap-head">
+        <h3>Danh sách câu</h3>
+        <small id="mapSummary" style="color:var(--muted)"></small>
+      </div>
+      <div class="qmap" id="qmap"></div>
+      <p class="hint">Chọn đáp án để xem đúng/sai và giải thích ngay lập tức. Tiến độ tự lưu trên thiết bị.</p>
+    </aside>
+  </section>
+</main>
+
+<script id="qdata" type="application/json">[{"id": "g1", "group": "gemini", "num": 1, "tag": "Mã đề 104 · Câu 1", "q": "Bài học nổi bật từ phong trào dân chủ 1936–1939 đối với công tác vận động quần chúng là:", "options": ["Kết hợp linh hoạt các hình thức đấu tranh phù hợp thực tiễn.", "Ưu tiên đấu tranh vũ trang hơn đấu tranh chính trị.", "Chỉ sử dụng hình thức đấu tranh bí mật.", "Tập trung hoạt động trong phạm vi thành thị lớn."], "correct": 0, "shuffle": true, "exp": "Giai đoạn 1936–1939 Đảng kết hợp linh hoạt đấu tranh công khai, hợp pháp, nửa hợp pháp với bí mật, bất hợp pháp."}, {"id": "g2", "group": "gemini", "num": 2, "tag": "Mã đề 104 · Câu 2", "q": "Thắng lợi nào đã làm biến đổi sâu sắc tình hình thế giới và tác động mạnh mẽ đến phong trào giải phóng dân tộc?", "options": ["Cách mạng Tân Hợi Trung Quốc", "Phong trào Duy Tân Nhật Bản", "Cách mạng Tháng Mười Nga", "Công xã Pari"], "correct": 2, "shuffle": true, "exp": "Cách mạng Tháng Mười Nga năm 1917 mở ra thời đại mới – thời đại quá độ lên CNXH và giải phóng dân tộc."}, {"id": "g3", "group": "gemini", "num": 3, "tag": "Mã đề 104 · Câu 3", "q": "Phong trào dân chủ 1936–1939 giúp Đảng tích lũy kinh nghiệm nổi bật về?", "options": ["Xây dựng chính quyền cách mạng cấp tỉnh.", "Xây dựng mặt trận dân tộc thống nhất rộng rãi.", "Phát động tổng khởi nghĩa toàn quốc.", "Tổ chức chiến tranh du kích lâu dài."], "correct": 1, "shuffle": true, "exp": "Đảng tích lũy kinh nghiệm xây dựng Mặt trận Dân chủ Đông Dương rộng rãi để tập hợp đội quân chính trị quần chúng."}, {"id": "g4", "group": "gemini", "num": 4, "tag": "Mã đề 104 · Câu 4", "q": "Ý nghĩa nổi bật của cuộc Tổng tuyển cử bầu Quốc hội khóa I là?", "options": ["Mở rộng quan hệ đối ngoại với các nước lớn.", "Khẳng định địa vị pháp lý của Nhà nước Việt Nam mới.", "Thành lập được lực lượng vũ trang chính quy đầu tiên.", "Tạo điều kiện cải cách ruộng đất trên phạm vi cả nước."], "correct": 1, "shuffle": true, "exp": "Tổng tuyển cử ngày 6/1/1946 khẳng định tính hợp hiến, hợp pháp và địa vị pháp lý của Nhà nước Việt Nam Dân chủ Cộng hòa."}, {"id": "g5", "group": "gemini", "num": 5, "tag": "Mã đề 104 · Câu 5", "q": "Đảng Cộng sản Việt Nam ra đời đã giải quyết trước hết cuộc khủng hoảng nào của cách mạng Việt Nam?", "options": ["Khủng hoảng về lực lượng vũ trang", "Khủng hoảng về kinh tế xã hội", "Khủng hoảng về đường lối cứu nước", "Khủng hoảng về nguồn lực vật chất"], "correct": 2, "shuffle": true, "exp": "Sự ra đời của Đảng (3/2/1930) chấm dứt cuộc khủng hoảng sâu sắc về đường lối cứu nước và giai cấp lãnh đạo."}, {"id": "g6", "group": "gemini", "num": 6, "tag": "Mã đề 104 · Câu 6", "q": "Thắng lợi của cuộc kháng chiến chống Mỹ, cứu nước đã?", "options": ["Hoàn thành giải phóng dân tộc và thống nhất đất nước.", "Đưa Việt Nam trở thành nước công nghiệp hiện đại.", "Hoàn thành ngay thời kỳ quá độ lên chủ nghĩa xã hội.", "Xóa bỏ hoàn toàn mọi hậu quả chiến tranh để lại."], "correct": 0, "shuffle": true, "exp": "Đại thắng mùa Xuân 1975 hoàn thành sự nghiệp giải phóng miền Nam, thống nhất đất nước, đưa cả nước đi lên CNXH."}, {"id": "g7", "group": "gemini", "num": 7, "tag": "Mã đề 104 · Câu 7", "q": "Nguyên nhân cơ bản dẫn đến thất bại của các phong trào yêu nước trước khi Đảng ra đời là?", "options": ["Chưa nhận được sự giúp đỡ từ các nước CNXH Liên Xô – Đông Âu", "Chưa có đường lối nhằm tập hợp được lực lượng quốc tế.", "Thiếu đường lối chính trị đúng đắn và tổ chức lãnh đạo vững mạnh.", "Chưa xây dựng được các căn cứ địa ở nông thôn và thành thị"], "correct": 2, "shuffle": true, "exp": "Các phong trào theo khuynh hướng phong kiến và tư sản đều thất bại do thiếu đường lối chính trị đúng đắn và chính đảng lãnh đạo vững mạnh."}, {"id": "g8", "group": "gemini", "num": 8, "tag": "Mã đề 104 · Câu 8", "q": "Tổ chức mặt trận nào được thành lập theo chủ trương của Hội nghị Trung ương tháng 5/1941?", "options": ["Mặt trận Việt Minh", "Hội Phản đế đồng minh", "Mặt trận Dân chủ Đông Dương", "Mặt trận dân tộc thống nhất phản đế Đông Dương"], "correct": 0, "shuffle": true, "exp": "Hội nghị Trung ương 8 (5/1941) quyết định thành lập Mặt trận Việt Nam Độc lập Đồng minh (Việt Minh, 19/5/1941)."}, {"id": "g9", "group": "gemini", "num": 9, "tag": "Mã đề 104 · Câu 9", "q": "Từ chủ trương của Hội nghị Trung ương tháng 5/1941, có thể rút ra nguyên tắc nào khi giải quyết các nhiệm vụ chiến lược?", "options": ["Ưu tiên nhiệm vụ kinh tế trong mọi hoàn cảnh", "Đặt nhiệm vụ cấp thiết nhất của dân tộc lên hàng đầu", "Thực hiện đồng thời mọi nhiệm vụ với mức độ như nhau", "Tập trung vào lợi ích của từng giai cấp riêng biệt"], "correct": 1, "shuffle": true, "exp": "Hội nghị TW 8 (5/1941) đặt nhiệm vụ giải phóng dân tộc lên trên hết, trước hết, tạm gác khẩu hiệu cách mạng ruộng đất."}, {"id": "g10", "group": "gemini", "num": 10, "tag": "Mã đề 104 · Câu 10", "q": "Nội dung cơ bản của đường lối kháng chiến chống thực dân Pháp là?", "options": ["Quân sự trọng tâm, ngoại giao hỗ trợ, kinh tế phục vụ.", "Toàn dân, toàn diện, lâu dài, dựa vào sức mình là chính.", "Tiến công nhanh, giải quyết chiến tranh trong thời gian ngắn.", "Chính trị kết hợp ngoại giao và tranh thủ viện trợ."], "correct": 1, "shuffle": true, "exp": "Đường lối kháng chiến chống Pháp: toàn dân, toàn diện, lâu dài, dựa vào sức mình là chính (tự lực cánh sinh)."}, {"id": "g11", "group": "gemini", "num": 11, "tag": "Mã đề 104 · Câu 11", "q": "Đại hội đại biểu toàn quốc lần thứ III xác định nhiệm vụ chiến lược của cách mạng Việt Nam là?", "options": ["Thực hiện công nghiệp hóa trước khi thống nhất đất nước.", "Tiến hành đồng thời hai chiến lược cách mạng ở hai miền.", "Tiến hành cách mạng dân chủ trên phạm vi cả nước.", "Xây dựng kinh tế thị trường ở cả nước."], "correct": 1, "shuffle": true, "exp": "Đại hội III (9/1960) xác định tiến hành đồng thời cách mạng XHCN ở miền Bắc và cách mạng DTDCND ở miền Nam."}, {"id": "g12", "group": "gemini", "num": 12, "tag": "Mã đề 104 · Câu 12", "q": "Yếu tố nào phản ánh rõ nhất tính chất đại đoàn kết dân tộc trong Cách mạng Tháng Tám năm 1945?", "options": ["Chỉ dựa vào lực lượng công nhân ở đô thị", "Chỉ dựa vào lực lượng nông dân ở nông thôn", "Huy động toàn dân tộc tham gia trong Mặt trận Việt Minh", "Chủ yếu dựa vào sự hỗ trợ của lực lượng quốc tế"], "correct": 2, "shuffle": true, "exp": "Mặt trận Việt Minh tập hợp rộng rãi mọi giai cấp, tầng lớp yêu nước tạo nên sức mạnh đại đoàn kết toàn dân tộc."}, {"id": "g13", "group": "gemini", "num": 13, "tag": "Mã đề 104 · Câu 13", "q": "Hội nghị hợp nhất các tổ chức cộng sản đã quyết định lấy tên chính đảng là gì?", "options": ["Đảng Cộng sản Việt Nam", "Đông Dương Cộng sản Đảng", "Đảng Cộng sản Đông Dương", "Đông Dương Cộng sản Liên đoàn"], "correct": 0, "shuffle": true, "exp": "Hội nghị hợp nhất đầu năm 1930 (3/2/1930) do Nguyễn Ái Quốc chủ trì quyết định đặt tên là Đảng Cộng sản Việt Nam."}, {"id": "g14", "group": "gemini", "num": 14, "tag": "Mã đề 104 · Câu 14", "q": "Hiệp định Pari tạo ra thời cơ quan trọng cho cách mạng Việt Nam vì?", "options": ["Mỹ công nhận chế độ xã hội chủ nghĩa ở miền Bắc.", "Các nước lớn cam kết viện trợ quân sự cho Việt Nam.", "Chính quyền Sài Gòn bị giải thể hoàn toàn.", "Mỹ phải chấm dứt chiến tranh và rút quân khỏi Việt Nam."], "correct": 3, "shuffle": true, "exp": "Hiệp định Pari (27/1/1973) buộc Mỹ chấm dứt dính líu quân sự, rút hết quân Mỹ và đồng minh, tạo bước ngoặt so sánh lực lượng."}, {"id": "g15", "group": "gemini", "num": 15, "tag": "Mã đề 104 · Câu 15", "q": "Đội Việt Nam tuyên truyền giải phóng quân được thành lập nhằm?", "options": ["Phát triển phong trào nghị trường.", "Bảo vệ các đô thị lớn.", "Mở rộng tổ chức công hội.", "Xây dựng lực lượng vũ trang cách mạng."], "correct": 3, "shuffle": true, "exp": "Thành lập ngày 22/12/1944, là đội quân chủ lực đầu tiên nhằm xây dựng lực lượng vũ trang cách mạng chuẩn bị khởi nghĩa."}, {"id": "g16", "group": "gemini", "num": 16, "tag": "Mã đề 104 · Câu 16", "q": "Hội nghị Trung ương tháng 5/1941 có ý nghĩa quan trọng vì?", "options": ["Thành lập chính quyền dân chủ cộng hòa.", "Xây dựng xong lực lượng vũ trang tập trung.", "Phát động tổng khởi nghĩa trên toàn quốc.", "Hoàn chỉnh chủ trương giải phóng dân tộc của Đảng."], "correct": 3, "shuffle": true, "exp": "Hội nghị TW 8 (5/1941) hoàn chỉnh sự chuyển hướng chỉ đạo chiến lược giải phóng dân tộc (bắt đầu từ TW 6 năm 1939)."}, {"id": "g17", "group": "gemini", "num": 17, "tag": "Mã đề 104 · Câu 17", "q": "Nếu vận dụng bài học từ việc thành lập Đảng Cộng sản Việt Nam, yếu tố nào giữ vai trò quyết định đối với một phong trào cách mạng?", "options": ["Có nguồn lực kinh tế mạnh và cơ sở vật chất đầy đủ", "Có đội ngũ trí thức đông đảo tham gia hoạt động", "Có đường lối chính trị đúng đắn và tổ chức lãnh đạo thống nhất", "Có sự hỗ trợ thường xuyên từ các lực lượng bên ngoài"], "correct": 2, "shuffle": true, "exp": "Đường lối chính trị đúng đắn và tổ chức lãnh đạo thống nhất của Đảng là nhân tố hàng đầu quyết định thắng lợi."}, {"id": "g18", "group": "gemini", "num": 18, "tag": "Mã đề 104 · Câu 18", "q": "Hạn chế chủ yếu của Luận cương chính trị tháng 10/1930 là?", "options": ["Chưa khẳng định vai trò lãnh đạo của Đảng.", "Chưa xác định vai trò của giai cấp công nhân.", "Chưa đề cập đến vấn đề lực lượng cách mạng.", "Chưa đặt nhiệm vụ độc lập dân tộc lên vị trí nổi bật."], "correct": 3, "shuffle": true, "exp": "Luận cương 10/1930 nặng về đấu tranh giai cấp/thổ địa, chưa đặt nhiệm vụ giải phóng dân tộc lên hàng đầu."}, {"id": "g19", "group": "gemini", "num": 19, "tag": "Mã đề 104 · Câu 19", "q": "Lực lượng cơ bản của cách mạng Việt Nam theo Cương lĩnh chính trị đầu tiên là?", "options": ["Công nhân và tư sản dân tộc.", "Tiểu tư sản và nông dân.", "Địa chủ và công nhân.", "Công nhân và nông dân."], "correct": 3, "shuffle": true, "exp": "Cương lĩnh đầu tiên xác định công nhân và nông dân là lực lượng cơ bản (nền tảng) của cách mạng."}, {"id": "g20", "group": "gemini", "num": 20, "tag": "Mã đề 104 · Câu 20", "q": "Từ kinh nghiệm Cách mạng Tháng Tám, khi xuất hiện thời cơ thuận lợi thì yêu cầu quan trọng nhất là?", "options": ["Kịp thời nắm bắt và hành động quyết đoán.", "Triển khai các hoạt động đối ngoại rộng rãi.", "Mở rộng tổ chức quần chúng ở địa phương.", "Tiến hành cải cách kinh tế trước tiên."], "correct": 0, "shuffle": true, "exp": "Thời cơ Tổng khởi nghĩa tháng 8/1945 tồn tại rất ngắn, đòi hỏi Đảng phải kịp thời nắm bắt và hành động quyết đoán."}, {"id": "g21", "group": "gemini", "num": 21, "tag": "Mã đề 104 · Câu 21", "q": "Chiến thắng Biên giới thu đông 1950 đã tạo ra chuyển biến quan trọng nào?", "options": ["Buộc Pháp phải ký kết Hiệp định Giơnevơ rút quân khỏi Việt Nam.", "Hoàn thành nhiệm vụ cải cách ruộng đất ở miền Bắc.", "Chấm dứt hoàn toàn chiến tranh xâm lược của Pháp.", "Đưa cuộc kháng chiến chuyển sang giai đoạn phát triển mới."], "correct": 3, "shuffle": true, "exp": "Biên giới 1950 phá thế bao vây, giành quyền chủ động chiến lược trên chiến trường chính Bắc Bộ, đưa kháng chiến sang giai đoạn mới."}, {"id": "g22", "group": "gemini", "num": 22, "tag": "Mã đề 104 · Câu 22", "q": "Theo Chỉ thị Kháng chiến kiến quốc, kẻ thù chính của nhân dân Việt Nam lúc bấy giờ là?", "options": ["Quân đội Tưởng Giới Thạch.", "Quân đội Anh tại Nam Bộ.", "Thực dân Pháp xâm lược.", "Các tổ chức phản động trong nước."], "correct": 2, "shuffle": true, "exp": "Chỉ thị Kháng chiến kiến quốc (25/11/1945) xác định kẻ thù chính là thực dân Pháp xâm lược."}, {"id": "g23", "group": "gemini", "num": 23, "tag": "Mã đề 104 · Câu 23", "q": "Khẩu hiệu chung của nhân dân cả nước trong kháng chiến chống Mỹ, cứu nước là:", "options": ["Tất cả để đánh thắng giặc Mỹ xâm lược.", "Mỗi người làm việc bằng hai.", "Cả nước chung sức kiến thiết hòa bình.", "Tất cả để xây dựng chủ nghĩa xã hội."], "correct": 0, "shuffle": true, "exp": "Khẩu hiệu chung toàn dân tộc trong kháng chiến chống Mỹ: “Tất cả để đánh thắng giặc Mỹ xâm lược”."}, {"id": "g24", "group": "gemini", "num": 24, "tag": "Mã đề 104 · Câu 24", "q": "Tổ chức nào được Nguyễn Ái Quốc thành lập tại Quảng Châu nhằm chuẩn bị về tổ chức cho sự ra đời của Đảng?", "options": ["Tân Việt Cách mạng Đảng", "Hội Việt Nam Cách mạng Thanh niên", "Việt Nam Quốc dân Đảng", "Việt Nam Quang phục Hội"], "correct": 1, "shuffle": true, "exp": "Tháng 6/1925 tại Quảng Châu, Nguyễn Ái Quốc lập Hội Việt Nam Cách mạng Thanh niên làm tổ chức tiền thân của Đảng."}, {"id": "g25", "group": "gemini", "num": 25, "tag": "Mã đề 104 · Câu 25", "q": "Nhiệm vụ lớn trước mắt được Chính phủ lâm thời xác định sau khi giành chính quyền là?", "options": ["Phát triển công nghiệp và thương nghiệp.", "Xây dựng nền kinh tế thị trường thống nhất.", "Cải cách ruộng đất trên phạm vi cả nước.", "Diệt giặc đói, diệt giặc dốt, diệt giặc ngoại xâm."], "correct": 3, "shuffle": true, "exp": "Sau Cách mạng Tháng Tám 1945, ba nhiệm vụ cấp bách trước mắt là diệt giặc đói, diệt giặc dốt và diệt giặc ngoại xâm."}, {"id": "g26", "group": "gemini", "num": 26, "tag": "Mã đề 104 · Câu 26", "q": "Khẩu hiệu nào được Hội nghị Trung ương tháng 5/1941 xác định là khẩu hiệu chính?", "options": ["Đoàn kết toàn dân, chống Nhật, chống Pháp, tranh lại độc lập", "Độc lập dân tộc và người cày có ruộng", "Công nông liên hiệp và lập chính quyền Xôviết", "Chống chiến tranh đế quốc, bảo vệ hòa bình thế giới"], "correct": 0, "shuffle": true, "exp": "Hội nghị TW 8 (5/1941) tập trung mũi nhọn vào kẻ thù Pháp – Nhật với khẩu hiệu đoàn kết toàn dân tranh lại độc lập."}, {"id": "g27", "group": "gemini", "num": 27, "tag": "Mã đề 104 · Câu 27", "q": "Cao trào kháng Nhật cứu nước được xác định là?", "options": ["Cuộc vận động dân chủ chống phản động thuộc địa.", "Cuộc khởi nghĩa từng phần và chiến tranh du kích cục bộ.", "Phong trào đấu tranh nghị trường rộng lớn.", "Cuộc tổng khởi nghĩa trên cả nước."], "correct": 1, "shuffle": true, "exp": "ĐÃ SỬA LỖI TỪ LINK GEMINI: Bản đáp án cũ trên Gemini gộp nhầm sang A; đáp án chuẩn trong đề là B (Cao trào kháng Nhật là thời kỳ tiền khởi nghĩa: khởi nghĩa từng phần và chiến tranh du kích cục bộ)."}, {"id": "g28", "group": "gemini", "num": 28, "tag": "Mã đề 104 · Câu 28", "q": "Văn kiện nào của Chủ tịch Hồ Chí Minh kêu gọi toàn dân đứng lên chống thực dân Pháp xâm lược?", "options": ["Đường cách mệnh.", "Bản án chế độ thực dân Pháp.", "Nhật ký trong tù.", "Lời kêu gọi toàn quốc kháng chiến."], "correct": 3, "shuffle": true, "exp": "Đêm 19/12/1946, Chủ tịch Hồ Chí Minh ra Lời kêu gọi toàn quốc kháng chiến."}, {"id": "g29", "group": "gemini", "num": 29, "tag": "Mã đề 104 · Câu 29", "q": "Cương lĩnh chính trị đầu tiên xác định nhiệm vụ hàng đầu của cách mạng Việt Nam là?", "options": ["Thực hiện cải cách ruộng đất triệt để.", "Phát triển công nghiệp và nông nghiệp.", "Xây dựng chính quyền công nông binh.", "Chống đế quốc, giành độc lập dân tộc."], "correct": 3, "shuffle": true, "exp": "Cương lĩnh đầu tiên (2/1930) đặt nhiệm vụ chống đế quốc, giành độc lập dân tộc lên hàng đầu."}, {"id": "g30", "group": "gemini", "num": 30, "tag": "Mã đề 104 · Câu 30", "q": "Giai cấp nào được xác định là lực lượng có năng lực lãnh đạo cách mạng ở Việt Nam?", "options": ["Giai cấp công nhân", "Tầng lớp tiểu tư sản", "Giai cấp tư sản dân tộc", "Giai cấp địa chủ"], "correct": 0, "shuffle": true, "exp": "Giai cấp công nhân Việt Nam (thông qua đội tiên phong là Đảng Cộng sản) là giai cấp lãnh đạo cách mạng."}, {"id": "g31", "group": "gemini", "num": 31, "tag": "Mã đề 104 · Câu 31", "q": "Trong Chính cương Đảng Lao động Việt Nam, lực lượng lãnh đạo cách mạng là?", "options": ["Giai cấp nông dân.", "Tầng lớp trí thức yêu nước.", "Giai cấp công nhân.", "Giai cấp tư sản dân tộc."], "correct": 2, "shuffle": true, "exp": "Chính cương Đảng Lao động Việt Nam (Đại hội II, 2/1951) khẳng định giai cấp công nhân là giai cấp lãnh đạo cách mạng."}, {"id": "g32", "group": "gemini", "num": 32, "tag": "Mã đề 104 · Câu 32", "q": "Một trong những nguyên nhân trực tiếp tạo thời cơ cho Tổng khởi nghĩa Tháng Tám là?", "options": ["Quân Đồng minh tiến vào Đông Dương.", "Phát xít Nhật đầu hàng Đồng minh.", "Phong trào dân chủ phát triển mạnh.", "Chính quyền thực dân Pháp được khôi phục."], "correct": 1, "shuffle": true, "exp": "Giữa tháng 8/1945 phát xít Nhật đầu hàng Đồng minh, quân Nhật ở Đông Dương rệu rã trong khi quân Đồng minh chưa kịp kéo vào."}, {"id": "g33", "group": "gemini", "num": 33, "tag": "Mã đề 104 · Câu 33", "q": "Mặt trận Dân tộc giải phóng miền Nam Việt Nam được thành lập nhằm:", "options": ["Tập hợp rộng rãi các lực lượng yêu nước chống Mỹ.", "Xây dựng chính quyền xã hội chủ nghĩa ở miền Bắc.", "Chuẩn bị thống nhất tổ chức Đảng trong cả nước.", "Thúc đẩy quan hệ ngoại giao với các nước xã hội chủ nghĩa."], "correct": 0, "shuffle": true, "exp": "Thành lập ngày 20/12/1960 nhằm đoàn kết rộng rãi mọi tầng lớp nhân dân miền Nam chống đế quốc Mỹ và chính quyền tay sai."}, {"id": "g34", "group": "gemini", "num": 34, "tag": "Mã đề 104 · Câu 34", "q": "Phong trào Đồng khởi có ý nghĩa lịch sử?", "options": ["Mở đầu quá trình thống nhất đất nước bằng hòa bình.", "Làm kết thúc hoàn toàn chính quyền Sài Gòn.", "Chuyển cách mạng miền Nam sang thế tiến công.", "Đánh dấu thắng lợi hoàn toàn của cách mạng dân tộc dân chủ."], "correct": 2, "shuffle": true, "exp": "Đồng khởi (1959–1960) đưa cách mạng miền Nam từ thế giữ gìn lực lượng sang thế tiến công."}, {"id": "g35", "group": "gemini", "num": 35, "tag": "Mã đề 104 · Câu 35", "q": "Tác phẩm nào của Nguyễn Ái Quốc khẳng định: “Đảng muốn vững thì phải có chủ nghĩa làm cốt”?", "options": ["Lời kêu gọi toàn quốc kháng chiến", "Nhật ký trong tù", "Đường cách mệnh", "Bản án chế độ thực dân Pháp"], "correct": 2, "shuffle": true, "exp": "Luận điểm nổi tiếng này nằm trong tác phẩm Đường cách mệnh (xuất bản năm 1927)."}, {"id": "g36", "group": "gemini", "num": 36, "tag": "Mã đề 104 · Câu 36", "q": "Tư tưởng “kháng chiến toàn dân” được hiểu là?", "options": ["Kết hợp nhiều hình thức đấu tranh khác nhau.", "Phát huy vai trò lãnh đạo của Đảng đối với quân đội.", "Động viên toàn dân tham gia sự nghiệp kháng chiến.", "Tranh thủ sự giúp đỡ của các lực lượng quốc tế."], "correct": 2, "shuffle": true, "exp": "Kháng chiến toàn dân là huy động mọi người dân Việt Nam không phân biệt tuổi tác, giới tính, tôn giáo cùng tham gia đánh giặc."}, {"id": "g37", "group": "gemini", "num": 37, "tag": "Mã đề 104 · Câu 37", "q": "Từ thắng lợi của Chiến dịch Hồ Chí Minh, có thể rút ra bài học về nắm bắt thời cơ là?", "options": ["Kiên trì phòng ngự để bảo toàn lực lượng.", "Chờ đợi điều kiện thật hoàn hảo mới hành động.", "Tập trung đấu tranh ngoại giao thay cho quân sự.", "Chủ động, quyết đoán khi thời cơ chiến lược xuất hiện."], "correct": 3, "shuffle": true, "exp": "Bộ Chính trị đã chủ động, quyết đoán đẩy nhanh kế hoạch 2 năm (1975–1976) xuống giải phóng hoàn toàn ngay trong tháng 4/1975."}, {"id": "g38", "group": "gemini", "num": 38, "tag": "Mã đề 104 · Câu 38", "q": "Theo Chính cương Đảng Lao động Việt Nam, nhiệm vụ chính của cách mạng lúc đó là?", "options": ["Tập trung đấu tranh chống xâm lược, giải phóng dân tộc.", "Thực hiện cải cách ruộng đất trên toàn quốc.", "Xây dựng cơ sở vật chất cho chủ nghĩa xã hội.", "Hoàn thành công cuộc hợp tác hóa nông nghiệp."], "correct": 0, "shuffle": true, "exp": "Chính cương 2/1951 xác định nhiệm vụ chính trước mắt là đánh đuổi thực dân Pháp và can thiệp Mỹ, hoàn thành giải phóng dân tộc."}, {"id": "g39", "group": "gemini", "num": 39, "tag": "Mã đề 104 · Câu 39", "q": "Điểm nổi bật trong đường lối chống Mỹ, cứu nước của Đảng là?", "options": ["Phát huy chiến tranh nhân dân trong điều kiện mới.", "Lấy đấu tranh ngoại giao làm mặt trận quyết định.", "Ưu tiên phát triển kinh tế hơn nhiệm vụ quốc phòng.", "Kết hợp đấu tranh chính trị với cải cách xã hội."], "correct": 0, "shuffle": true, "exp": "Đảng phát triển nghệ thuật chiến tranh nhân dân toàn dân, toàn diện trong điều kiện mới (cả nước đánh Mỹ, hậu phương miền Bắc chi viện miền Nam)."}, {"id": "g40", "group": "gemini", "num": 40, "tag": "Mã đề 104 · Câu 40", "q": "Vai trò của cách mạng xã hội chủ nghĩa ở miền Bắc được xác định là?", "options": ["Quyết định trực tiếp sự nghiệp giải phóng miền Nam.", "Quyết định nhất đối với toàn bộ cách mạng Việt Nam.", "Bảo đảm thống nhất đất nước bằng biện pháp hòa bình.", "Tạo điều kiện phát triển kinh tế tư nhân trong cả nước."], "correct": 1, "shuffle": true, "exp": "Theo Đại hội III (1960): miền Bắc giữ vai trò quyết định nhất đối với toàn bộ cách mạng cả nước; miền Nam giữ vai trò quyết định trực tiếp."}, {"id": "g41", "group": "gemini", "num": 41, "tag": "Mã đề 104 · Câu 41", "q": "Văn kiện tuyên bố sự ra đời của nước Việt Nam Dân chủ Cộng hòa là?", "options": ["Chính cương vắn tắt của Đảng.", "Chỉ thị Nhật – Pháp bắn nhau.", "Tuyên ngôn độc lập.", "Sách lược vắn tắt của Đảng."], "correct": 2, "shuffle": true, "exp": "Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập khai sinh nước Việt Nam Dân chủ Cộng hòa."}, {"id": "g42", "group": "gemini", "num": 42, "tag": "Mã đề 104 · Câu 42", "q": "Một trong những nguyên nhân làm cho chiến lược “Chiến tranh đặc biệt” thất bại là?", "options": ["Mỹ từ bỏ hoàn toàn viện trợ cho chính quyền Sài Gòn.", "Phong trào công nhân quốc tế trực tiếp can thiệp quân sự.", "Cách mạng miền Nam phát huy hiệu quả ba mũi giáp công.", "Chính quyền Sài Gòn chủ động chấm dứt chiến tranh."], "correct": 2, "shuffle": true, "exp": "Quân dân miền Nam kết hợp hiệu quả ba mũi giáp công (quân sự, chính trị, binh vận) trên cả ba vùng chiến lược, đánh bại Chiến tranh đặc biệt."}, {"id": "g43", "group": "gemini", "num": 43, "tag": "Mã đề 104 · Câu 43", "q": "Phong trào được phát động nhằm từng bước xóa nạn mù chữ là?", "options": ["Tăng gia sản xuất.", "Đời sống mới.", "Bình dân học vụ.", "Thi đua ái quốc."], "correct": 2, "shuffle": true, "exp": "Phong trào Bình dân học vụ (từ tháng 9/1945) nhằm diệt giặc dốt, xóa nạn mù chữ."}, {"id": "g44", "group": "gemini", "num": 44, "tag": "Mã đề 104 · Câu 44", "q": "Bài học xuyên suốt từ hai cuộc kháng chiến chống ngoại xâm là?", "options": ["Tách rời nhiệm vụ xây dựng và bảo vệ Tổ quốc.", "Ưu tiên hợp tác quốc tế hơn xây dựng nội lực dân tộc.", "Kiên định mục tiêu độc lập dân tộc gắn với chủ nghĩa xã hội.", "Lấy tăng trưởng kinh tế làm nhiệm vụ trung tâm duy nhất."], "correct": 2, "shuffle": true, "exp": "Nắm vững và giương cao ngọn cờ độc lập dân tộc gắn liền với chủ nghĩa xã hội là bài học xuyên suốt của cách mạng Việt Nam."}, {"id": "g45", "group": "gemini", "num": 45, "tag": "Mã đề 104 · Câu 45", "q": "Từ kinh nghiệm kháng chiến chống Pháp, bài học quan trọng về phát huy sức mạnh dân tộc là?", "options": ["Thực hiện ngoại giao linh hoạt nhằm tăng viện trợ từ bên ngoài.", "Kết hợp sức mạnh toàn dân với sự lãnh đạo thống nhất.", "Tập trung nguồn lực cho đấu tranh quân sự đơn thuần.", "Ưu tiên phát triển kinh tế hơn nhiệm vụ quốc phòng."], "correct": 1, "shuffle": true, "exp": "Sức mạnh toàn dân tộc được phát huy cao độ nhờ khối đại đoàn kết dưới sự lãnh đạo thống nhất của Đảng."}, {"id": "g46", "group": "gemini", "num": 46, "tag": "Mã đề 104 · Câu 46", "q": "Việc Đảng xác định miền Bắc là hậu phương lớn và miền Nam là tiền tuyến lớn thể hiện?", "options": ["Sự phân chia nhiệm vụ cách mạng phù hợp thực tiễn đất nước.", "Sự tách biệt hoàn toàn giữa hai chiến lược cách mạng.", "Ưu tiên phát triển kinh tế miền Bắc nhằm hỗ trợ giải phóng miền Nam.", "Tập trung toàn bộ nguồn lực cho đấu tranh quân sự ở miền Nam."], "correct": 0, "shuffle": true, "exp": "Đường lối tiến hành đồng thời hai chiến lược cách mạng ở hai miền thể hiện sự phân công nhiệm vụ khoa học, phù hợp thực tiễn tạm chia cắt."}, {"id": "g47", "group": "gemini", "num": 47, "tag": "Mã đề 104 · Câu 47", "q": "Nếu vận dụng bài học từ đường lối kháng chiến chống Mỹ, yếu tố cần đặc biệt phát huy trong bảo vệ Tổ quốc hiện nay là?", "options": ["Dựa hoàn toàn vào khả năng tự cung tự cấp.", "Thực hiện khép kín trong quan hệ quốc tế.", "Ưu tiên phát triển quân sự hơn mọi lĩnh vực khác.", "Kết hợp sức mạnh dân tộc với sức mạnh thời đại."], "correct": 3, "shuffle": true, "exp": "Kết hợp sức mạnh nội lực dân tộc với sức mạnh thời đại là bài học lớn được vận dụng xuyên suốt trong xây dựng và bảo vệ Tổ quốc."}, {"id": "g48", "group": "gemini", "num": 48, "tag": "Mã đề 104 · Câu 48", "q": "Thắng lợi của Cách mạng Tháng Tám mở ra cho dân tộc Việt Nam?", "options": ["Thời kỳ cải cách dân chủ sâu rộng trong cả nước", "Giai đoạn phát triển tư bản chủ nghĩa độc lập.", "Thời kỳ quá độ trực tiếp lên chủ nghĩa cộng sản.", "Kỷ nguyên độc lập, tự do và hướng tới chủ nghĩa xã hội."], "correct": 3, "shuffle": true, "exp": "Cách mạng Tháng Tám 1945 mở ra kỷ nguyên mới: kỷ nguyên độc lập, tự do gắn liền với chủ nghĩa xã hội."}, {"id": "g49", "group": "gemini", "num": 49, "tag": "Mã đề 104 · Câu 49", "q": "Ý nghĩa nổi bật của việc Nguyễn Ái Quốc tiếp cận Luận cương của V.I. Lênin là?", "options": ["Thành lập được tổ chức thanh niên ở trong nước.", "Xác định rõ con đường cứu nước theo khuynh hướng vô sản.", "Xây dựng được hệ thống căn cứ địa cách mạng.", "Mở rộng quan hệ với các tổ chức yêu nước châu Á."], "correct": 1, "shuffle": true, "exp": "ĐÃ SỬA LỖI TỪ LINK GEMINI: Bản cũ chọn nhầm A vì đáp án B nằm sang trang 6/6. Tháng 7/1920 đọc Luận cương của Lênin giúp Người xác định rõ con đường cứu nước theo khuynh hướng vô sản (B)."}, {"id": "g50", "group": "gemini", "num": 50, "tag": "Mã đề 104 · Câu 50", "q": "Đại hội đại biểu lần thứ II quyết định đưa Đảng ra hoạt động công khai với tên gọi?", "options": ["Đảng Cộng sản Đông Dương.", "Đảng Lao động Việt Nam.", "Đảng Nhân dân Việt Nam.", "Đảng Dân chủ Việt Nam."], "correct": 1, "shuffle": true, "exp": "Đại hội II (2/1951 tại Chiêm Hóa, Tuyên Quang) quyết định đưa Đảng ra hoạt động công khai với tên Đảng Lao động Việt Nam."}, {"id": "t1", "group": "tn", "num": 51, "tag": "file TN · Slide 4", "q": "Đánh địch bằng “hai chân”, “ba mũi” trong kháng chiến chống Mỹ có nghĩa là gì?", "options": ["Lực lượng chính trị và lực lượng vũ trang; đấu tranh chính trị, đấu tranh quân sự, đấu tranh binh vận", "Lực lượng dân quân và lực lượng quân đội; đấu tranh vũ trang, đấu tranh du kích, đấu tranh binh vận", "Lực lượng quân sự và lực lượng vũ trang; đấu tranh quân sự, đấu tranh vũ trang, đấu tranh ngoại giao", "Lực lượng quân đội và lực lượng nhân dân; đấu tranh kinh tế, đấu tranh chính trị, đấu tranh quân sự"], "correct": 0, "shuffle": true, "exp": "✓ Cô chấm xanh đáp án A. Hai chân: chính trị & vũ trang; ba mũi giáp công: chính trị, quân sự, binh vận."}, {"id": "t2", "group": "tn", "num": 52, "tag": "file TN · Slide 6", "q": "Khó khăn cơ bản nhất của Việt Nam sau năm 1975 là gì?", "options": ["Mù chữ và thất nghiệp chiếm tỷ lệ cao", "Phản động trong nước vẫn còn", "Nông nghiệp lạc hậu", "Hậu quả nặng nề của chiến tranh"], "correct": 3, "shuffle": true, "exp": "Hậu quả nặng nề của 30 năm chiến tranh và chủ nghĩa thực dân mới để lại là khó khăn cơ bản, bao trùm nhất sau 1975."}, {"id": "t3", "group": "tn", "num": 53, "tag": "file TN · Slide 7", "q": "Cách mạng Việt Nam chuyển sang giai đoạn cách mạng xã hội chủ nghĩa trong điều kiện như thế nào?", "options": ["Đất nước đã hòa bình", "Miền Nam đã hoàn toàn giải phóng", "Đất nước độc lập, thống nhất", "Miền Bắc khôi phục kinh tế, hàn gắn vết thương chiến tranh"], "correct": 2, "shuffle": true, "exp": "✓ Cô chấm xanh đáp án C. Sau 1975 cả nước độc lập, thống nhất và cùng quá độ lên CNXH."}, {"id": "t4", "group": "tn", "num": 54, "tag": "file TN · Slide 8", "q": "Nội dung nào là quan trọng nhất trong quá trình thống nhất đất nước về mặt nhà nước sau năm 1975?", "options": ["Hội nghị hiệp thương của đại biểu 2 miền Bắc Nam tại Sài Gòn (11/1975)", "Tổng tuyển cử bầu Quốc hội chung trong cả nước (25/4/1976)", "Quốc hội khóa VI của nước Việt Nam thống nhất kỳ họp đầu tiên (24/6 đến 2/7/1976)", "Đại hội thống nhất Mặt trận Tổ quốc Việt Nam"], "correct": 1, "shuffle": true, "exp": "Tổng tuyển cử bầu Quốc hội chung ngày 25/4/1976 là bước quyết định nhất thể hiện ý chí thống nhất của nhân dân cả nước."}, {"id": "t5", "group": "tn", "num": 55, "tag": "file TN · Slide 9", "q": "Ngày 25/4/1976 ở Việt Nam diễn ra sự kiện quan trọng gì?", "options": ["Tổng tuyển cử trên toàn lãnh thổ Việt Nam", "Bầu Quốc hội chung của cả nước", "Tổng tuyển cử trên toàn lãnh thổ Việt Nam, bầu Quốc hội chung của cả nước", "Ban hành Hiến pháp"], "correct": 2, "shuffle": true, "exp": "✓ Cô chấm xanh đáp án C. Ngày 25/4/1976 đạt tỷ lệ 98,77% cử tri đi bầu 492 đại biểu Quốc hội khóa VI."}, {"id": "t6", "group": "tn", "num": 56, "tag": "file TN · Slide 10", "q": "Cuộc Tổng tuyển cử bầu Quốc hội chung trong cả nước (25/4/1976) có ý nghĩa gì?", "options": ["Lần thứ 2 cuộc tổng tuyển cử được tổ chức trong cả nước", "Kết quả thắng lợi của 30 năm chiến tranh giữ nước (1945–1975)", "Là một bước quan trọng cho sự thống nhất đất nước về mặt Nhà nước", "Tất cả các đáp án trên"], "correct": 3, "shuffle": false, "exp": "Cả A, B, C đều đúng (lần 1 là 6/1/1946, lần 2 là 25/4/1976)."}, {"id": "t7", "group": "tn", "num": 57, "tag": "file TN · Slide 11", "q": "Kỳ họp thứ nhất của Quốc hội nước Việt Nam thống nhất (24/6 đến 3/7/1976) đã quyết định những vấn đề gì?", "options": ["Đặt tên nước là Nước Cộng hòa Xã hội chủ nghĩa Việt Nam", "Thủ đô là Hà Nội", "Thành phố Sài Gòn đổi tên là Thành phố Hồ Chí Minh", "Tất cả các đáp án trên"], "correct": 3, "shuffle": false, "exp": "Kỳ họp thứ nhất Quốc hội khóa VI quyết định đầy đủ các nội dung trên cùng quốc kỳ, quốc ca và bầu các chức danh lãnh đạo."}, {"id": "t8", "group": "tn", "num": 58, "tag": "file TN · Slide 12", "q": "Người được bầu làm Chủ tịch đầu tiên của nước Cộng hòa xã hội chủ nghĩa Việt Nam là ai?", "options": ["Hồ Chí Minh", "Tôn Đức Thắng", "Nguyễn Lương Bằng", "Trần Đức Lương"], "correct": 1, "shuffle": true, "exp": "Tại kỳ họp thứ nhất Quốc hội khóa VI (1976), cụ Tôn Đức Thắng được bầu làm Chủ tịch nước CHXHCN Việt Nam."}, {"id": "t9", "group": "tn", "num": 59, "tag": "file TN · Slide 13", "q": "Đại hội đại biểu toàn quốc lần thứ IV của Đảng họp vào thời gian nào?", "options": ["Tháng 5/1975", "Tháng 10/1976", "Tháng 12/1976", "Tháng 12/1986"], "correct": 2, "shuffle": true, "exp": "Đại hội IV họp từ ngày 14 đến 20/12/1976 tại Hà Nội."}, {"id": "t10", "group": "tn", "num": 60, "tag": "file TN · Slide 14", "q": "Đại hội đại biểu toàn quốc lần thứ mấy đã quyết định đổi tên Đảng Lao động Việt Nam thành Đảng Cộng sản Việt Nam?", "options": ["Đại hội lần thứ III (1960)", "Đại hội lần thứ IV (1976)", "Đại hội lần thứ V (1982)", "Đại hội lần thứ VI (1986)"], "correct": 1, "shuffle": true, "exp": "Đại hội IV (12/1976) đổi tên Đảng Lao động Việt Nam thành Đảng Cộng sản Việt Nam và bầu đồng chí Lê Duẩn làm Tổng Bí thư."}, {"id": "t11", "group": "tn", "num": 61, "tag": "file TN · Slide 16", "q": "Chỉ thị 100-CT/TW của Ban Bí thư Trung ương Đảng về khoán sản phẩm đến nhóm và người lao động trong hợp tác xã được ban hành năm nào?", "options": ["1980", "1981", "1988", "1989"], "correct": 1, "shuffle": true, "exp": "Chỉ thị 100-CT/TW ban hành ngày 13/01/1981 (phân biệt với Khoán 10 năm 1988)."}, {"id": "t12", "group": "tn", "num": 62, "tag": "file TN · Slide 17", "q": "Đại hội đại biểu toàn quốc lần thứ V (1982) họp vào thời gian nào?", "options": ["Từ 20 đến 30/3/1982", "Từ 21 đến 31/3/1982", "Từ 25 đến 30/3/1982", "Từ 27 đến 31/3/1982"], "correct": 3, "shuffle": true, "exp": "✓ Cô chấm xanh đáp án D (27–31/3/1982 theo Giáo trình Lịch sử Đảng mới)."}, {"id": "t13", "group": "tn", "num": 63, "tag": "file TN · Slide 18", "q": "Đại hội đại biểu toàn quốc lần thứ V (1982) của Đảng đã thống nhất bầu ai làm Tổng Bí thư của Đảng?", "options": ["Đồng chí Lê Duẩn", "Đồng chí Trường Chinh", "Đồng chí Đỗ Mười", "Đồng chí Nguyễn Văn Linh"], "correct": 0, "shuffle": true, "exp": "Đại hội V (3/1982) bầu lại đồng chí Lê Duẩn làm Tổng Bí thư."}, {"id": "t14", "group": "tn", "num": 64, "tag": "file TN · Slide 19", "q": "Triển khai thực hiện Nghị quyết Đại hội lần thứ IV (1976), Ban Chấp hành Trung ương đã tập trung chủ yếu vào chỉ đạo phát triển những lĩnh vực gì?", "options": ["Nông nghiệp và thủ công nghiệp", "Thủ công nghiệp và phân phối lưu thông", "Nông nghiệp, thủ công nghiệp và phân phối lưu thông", "Nông nghiệp và phân phối lưu thông"], "correct": 2, "shuffle": true, "exp": "✓ Cô chấm xanh đáp án C (Nông nghiệp, thủ công nghiệp và phân phối lưu thông)."}, {"id": "t15", "group": "tn", "num": 65, "tag": "file TN · Slide 20", "q": "Những khó khăn, thách thức của Việt Nam trong giai đoạn 1975–1981 là gì?", "options": ["Do chiến tranh kéo dài", "Do tiến hành quá lâu nền kinh tế kế hoạch hóa tập trung quan liêu bao cấp", "Do Mỹ bao vây, cô lập và cấm vận kinh tế Việt Nam", "Tất cả các đáp án trên"], "correct": 3, "shuffle": false, "exp": "Bao gồm cả nguyên nhân khách quan (chiến tranh, Mỹ bao vây cấm vận) và chủ quan (duy trì quá lâu cơ chế tập trung quan liêu bao cấp)."}, {"id": "t16", "group": "tn", "num": 66, "tag": "file TN · Slide 21", "q": "Những khó khăn thách thức mới trong công cuộc xây dựng chủ nghĩa xã hội và bảo vệ Tổ quốc 1976–1981 là gì?", "options": ["Tiến hành CNH, HĐH trên phạm vi miền Bắc", "Tiến hành CNH, HĐH trên phạm vi cả nước", "Các thế lực thù địch bao vây cấm vận và phá hoại sự phát triển của Việt Nam", "Tất cả các đáp án trên"], "correct": 2, "shuffle": false, "exp": "✓ Cô chấm xanh đáp án C (Các thế lực thù địch bao vây cấm vận và phá hoại sự phát triển của Việt Nam)."}, {"id": "t17", "group": "tn", "num": 67, "tag": "file TN · Slide 23", "q": "Đại hội lần thứ mấy của Đảng chủ trương coi nông nghiệp là mặt trận hàng đầu?", "options": ["Đại hội lần thứ III (1960)", "Đại hội lần thứ IV (1976)", "Đại hội lần thứ V (1982)", "Đại hội lần thứ VI (1986)"], "correct": 2, "shuffle": true, "exp": "Đại hội V (3/1982) điều chỉnh hướng CNH chặng đường đầu tiên, coi nông nghiệp là mặt trận hàng đầu."}, {"id": "t18", "group": "tn", "num": 68, "tag": "file TN · Slide 25", "q": "Đại hội V (1982) của Đảng xác định: Nội dung, bước đi, cách làm thực hiện công nghiệp hóa XHCN trong chặng đường đầu tiên là?", "options": ["Tập trung sức phát triển mạnh nông nghiệp, coi nông nghiệp là mặt trận hàng đầu, đưa nông nghiệp một bước lên sản xuất lớn XHCN", "Ra sức đẩy mạnh sản xuất hàng tiêu dùng; tiếp tục xây dựng một số ngành công nghiệp nặng quan trọng", "Kết hợp nông nghiệp với công nghiệp (công nghiệp hàng tiêu dùng và công nghiệp nặng) thành cơ cấu công – nông nghiệp hợp lý", "Tất cả các đáp án trên"], "correct": 3, "shuffle": false, "exp": "✓ Cô chấm xanh đáp án D (Tất cả các đáp án trên)."}, {"id": "t19", "group": "tn", "num": 69, "tag": "file TN · Slide 26", "q": "Đại hội đại biểu toàn quốc lần thứ V (1982) của Đảng khẳng định: Chặng đường trước mắt trong những năm 80 là gì?", "options": ["Ổn định và cải thiện một bước đời sống vật chất, văn hóa của nhân dân", "Tiếp tục xây dựng cơ sở vật chất – kỹ thuật của CNXH. Thúc đẩy sản xuất nông nghiệp, hàng tiêu dùng và hàng xuất khẩu", "Đáp ứng nhu cầu quốc phòng, giữ vững an ninh, trật tự xã hội", "Tất cả các đáp án trên"], "correct": 3, "shuffle": false, "exp": "✓ Cô chấm xanh đáp án D (Tất cả các đáp án trên)."}, {"id": "t20", "group": "tn", "num": 70, "tag": "file TN · Slide 27", "q": "Các hiện tượng “xé rào” bù giá vào lương diễn ra ở đâu?", "options": ["Thành phố Hồ Chí Minh", "Tỉnh Long An", "Thành phố Hồ Chí Minh và tỉnh Long An", "Thành phố Hà Nội"], "correct": 2, "shuffle": true, "exp": "Con trỏ chuột của cô đặt ở đáp án C (TP. Hồ Chí Minh và tỉnh Long An là 2 địa phương tiêu biểu “xé rào” về giá – lương trước Đổi mới)."}, {"id": "t21", "group": "tn", "num": 71, "tag": "file TN · Slide 29", "q": "Đại hội V của Đảng (1982) đã có những bước phát triển trong nhận thức mới, trước hết là trong lĩnh vực gì?", "options": ["Văn hóa – Xã hội", "Chính trị, An ninh quốc phòng", "Kinh tế", "Tất cả các đáp án trên"], "correct": 2, "shuffle": false, "exp": "✓ Cô chấm xanh đáp án C (Kinh tế)."}, {"id": "t22", "group": "tn", "num": 72, "tag": "file TN · Slide 30", "q": "Hội nghị lần thứ mấy của BCH TW Đảng khóa V quyết định dứt khoát xóa bỏ cơ chế tập trung, quan liêu bao cấp, thực hiện hạch toán kinh doanh XHCN?", "options": ["Hội nghị lần thứ 8 (6/1985)", "Hội nghị lần thứ 9 (12/1985)", "Hội nghị lần thứ 10 (5/1986)", "Hội nghị Bộ Chính trị (8/1986)"], "correct": 0, "shuffle": true, "exp": "Hội nghị Trung ương 8 khóa V (6/1985) là bước đột phá thứ hai, lấy giá – lương – tiền làm khâu đột phá xóa bỏ cơ chế bao cấp."}, {"id": "t23", "group": "tn", "num": 73, "tag": "file TN · Slide 31", "q": "Tinh thần “Nhìn thẳng vào sự thật, đánh giá đúng sự thật, nói rõ sự thật” là của Đại hội mấy?", "options": ["Đại hội lần thứ III (1960)", "Đại hội lần thứ V (1982)", "Đại hội lần thứ VI (1986)", "Đại hội lần thứ XII (2016)"], "correct": 2, "shuffle": true, "exp": "Đại hội VI (12/1986) nêu cao tinh thần nhìn thẳng vào sự thật, khởi xướng công cuộc Đổi mới toàn diện."}, {"id": "t24", "group": "tn", "num": 74, "tag": "file TN · Slide 39", "q": "Hội nghị Trung ương nào của Đảng khẳng định: Chủ nghĩa Mác – Lênin là nền tảng tư tưởng của Đảng, chỉ đạo toàn bộ sự nghiệp cách mạng của nhân dân ta?", "options": ["Hội nghị Trung ương 6 (3/1989)", "Hội nghị Trung ương 3 (6/1992)", "Hội nghị Trung ương 5 (6/1993)", "Hội nghị Trung ương 7 (7/1994)"], "correct": 0, "shuffle": true, "exp": "Hội nghị Trung ương 6 khóa VI (3/1989) đề ra 6 nguyên tắc chỉ đạo đổi mới, khẳng định chủ nghĩa Mác – Lênin là nền tảng tư tưởng."}, {"id": "t25", "group": "tn", "num": 75, "tag": "file TN · Slide 40", "q": "Khái niệm “Hệ thống chính trị” chính thức được dùng tại Hội nghị Trung ương lần thứ mấy?", "options": ["Hội nghị Trung ương 2 (4/1987)", "Hội nghị Trung ương 4 (3/1988)", "Hội nghị Trung ương 6 (3/1989)", "Hội nghị Trung ương 8 (3/1990)"], "correct": 2, "shuffle": true, "exp": "Hội nghị Trung ương 6 khóa VI (3/1989) chính thức dùng khái niệm “hệ thống chính trị” thay cho “hệ thống chuyên chính vô sản”."}, {"id": "t26", "group": "tn", "num": 76, "tag": "file TN · Slide 41", "q": "Đại hội lần thứ mấy của Đảng được gọi là Đại hội “Trí tuệ, đổi mới, dân chủ, kỷ cương và đoàn kết”?", "options": ["Đại hội lần thứ V (1982)", "Đại hội lần thứ VI (1986)", "Đại hội lần thứ VII (1991)", "Đại hội lần thứ VIII (1996)"], "correct": 2, "shuffle": true, "exp": "✓ Cô chấm xanh đáp án C (Đại hội VII năm 1991)."}, {"id": "t27", "group": "tn", "num": 77, "tag": "file TN · Slide 44", "q": "Một trong năm bài học lớn được trình bày tại Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên CNXH (Cương lĩnh năm 1991) là?", "options": ["Kiên định con đường xây dựng chủ nghĩa xã hội", "Kết hợp sức mạnh dân tộc với sức mạnh thời đại", "Kết hợp sức mạnh dân tộc với sức mạnh thời đại trong điều kiện mới", "Kiên định con đường đổi mới đất nước"], "correct": 1, "shuffle": true, "exp": "Bài học thứ 4 Cương lĩnh 1991 là “Kết hợp sức mạnh dân tộc với sức mạnh thời đại...” (đuôi “trong điều kiện mới” là câu chữ bài học ĐH VI 1986)."}, {"id": "t28", "group": "tn", "num": 78, "tag": "file TN · Slide 45", "q": "Nội dung nào sau đây là một trong sáu đặc trưng cơ bản của Cương lĩnh năm 1991? (Lưu ý: Nếu đề có chữ KHÔNG PHẢI thì chọn B)", "options": ["Do nhân dân lao động làm chủ", "Sự nghiệp cách mạng là của nhân dân, do nhân dân, vì nhân dân", "Phát triển nền văn hóa tiên tiến, đậm đà bản sắc dân tộc", "Các dân tộc trong nước bình đẳng, đoàn kết và giúp đỡ lẫn nhau cùng tiến bộ"], "correct": 0, "shuffle": false, "exp": "✓ Ảnh cuối (20:21) cô kéo chấm xanh lên A (đặc trưng 1). Riêng B là BÀI HỌC KINH NGHIỆM (không phải đặc trưng) — nếu đi thi gặp câu có chữ “KHÔNG PHẢI” thì chọn B!"}, {"id": "t29", "group": "tn", "num": 79, "tag": "file TN · Slide 46", "q": "Sau 5 năm tiến hành đổi mới đất nước (1986–1991), Đảng Cộng sản Việt Nam đã tổng kết được bài học kinh nghiệm nào sau đây?", "options": ["Phải kiên định con đường đi lên chủ nghĩa xã hội", "Phát triển nền kinh tế thị trường đi đôi với tăng cường vai trò quản lý của Nhà nước", "Tiếp tục phát huy sâu rộng nền dân chủ xã hội chủ nghĩa, nhưng phải được lãnh đạo tốt, có bước đi vững chắc phù hợp", "Tất cả các đáp án trên"], "correct": 2, "shuffle": false, "exp": "✓ Cô khoanh tròn xanh đáp án C (năm 1991 chưa dùng cụm “kinh tế thị trường” như ở B mà dùng “kinh tế hàng hóa nhiều thành phần”)."}, {"id": "t30", "group": "tn", "num": 80, "tag": "file TN · Slide 47", "q": "Việt Nam và Trung Quốc bình thường hóa quan hệ và từng bước khôi phục, mở rộng quan hệ hữu nghị, hợp tác nhiều mặt vào tháng/năm nào?", "options": ["11/1990", "11/1992", "11/1993", "11/1991"], "correct": 3, "shuffle": true, "exp": "Tháng 11/1991, Việt Nam và Trung Quốc chính thức bình thường hóa quan hệ ngoại giao."}, {"id": "t31", "group": "tn", "num": 81, "tag": "file TN · Slide 48", "q": "Một trong những nguy cơ thách thức lớn được đưa ra tại Hội nghị giữa nhiệm kỳ (1/1994) của Đảng là?", "options": ["Nguy cơ bị mất đi bản sắc văn hóa dân tộc trước tác động của cơ chế thị trường", "Nguy cơ tụt hậu do chiến tranh kéo dài", "Nguy cơ về nạn chạy chức chạy quyền", "Nguy cơ “diễn biến hòa bình” của các thế lực thù địch"], "correct": 3, "shuffle": true, "exp": "4 nguy cơ tại HN giữa nhiệm kỳ (1/1994): tụt hậu xa hơn về kinh tế, chệch hướng XHCN, tham nhũng và quan liêu, “diễn biến hòa bình”."}, {"id": "t32", "group": "tn", "num": 82, "tag": "file TN · Slide 50", "q": "“Coi Giáo dục và Đào tạo cùng với Khoa học và Công nghệ là quốc sách hàng đầu, là nhân tố quyết định tăng trưởng kinh tế và phát triển xã hội” là đánh giá của Hội nghị Trung ương nào?", "options": ["Hội nghị Trung ương 2 khóa VIII (12/1996)", "Hội nghị Trung ương 3 khóa VIII (6/1997)", "Hội nghị Trung ương 4 khóa VIII (12/1997)", "Hội nghị Trung ương 5 khóa VIII (7/1998)"], "correct": 0, "shuffle": true, "exp": "Hội nghị Trung ương 2 khóa VIII (12/1996) khẳng định giáo dục – đào tạo cùng khoa học – công nghệ là quốc sách hàng đầu."}, {"id": "t33", "group": "tn", "num": 83, "tag": "file TN · Slide 51", "q": "Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên CNXH (bổ sung, phát triển năm 2011) nêu rõ mục tiêu cơ bản của xã hội chủ nghĩa ở nước ta là?", "options": ["Dân giàu, nước mạnh, dân chủ, công bằng, văn minh", "Dân giàu, nước mạnh, công bằng, dân chủ, văn minh", "Dân giàu, nước mạnh, công bằng, văn minh", "Dân giàu, nước mạnh, dân chủ, văn minh"], "correct": 0, "shuffle": true, "exp": "✓ Cô khoanh tròn xanh đáp án A. Cương lĩnh 2011 đưa “dân chủ” lên trước “công bằng, văn minh”."}, {"id": "t34", "group": "tn", "num": 84, "tag": "file TN · Slide 53", "q": "Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên CNXH (bổ sung, phát triển năm 2011) đưa ra định hướng lớn về phát triển văn hóa là?", "options": ["Nhiệm vụ trung tâm", "Xây dựng nền văn hóa tiên tiến, đậm đà bản sắc dân tộc", "Phát triển toàn diện văn hóa nhưng phải thống nhất trong đa dạng", "Kế thừa và phát huy truyền thống văn hóa của các dân tộc Việt Nam"], "correct": 1, "shuffle": true, "exp": "Nguyên văn định hướng lớn về văn hóa trong Cương lĩnh 2011 mở đầu bằng: “Xây dựng nền văn hóa tiên tiến, đậm đà bản sắc dân tộc”."}, {"id": "t35", "group": "tn", "num": 85, "tag": "file TN · Slide 55", "q": "Hội nghị Trung ương 5, khóa XII (5/2017) đề ra chủ trương phát triển kinh tế tư nhân...?", "options": ["Trở thành nền tảng vững chắc của nền kinh tế thị trường định hướng XHCN", "Trở thành nền tảng quan trọng của nền kinh tế thị trường định hướng XHCN", "Trở thành động lực quan trọng của nền kinh tế thị trường định hướng XHCN", "Trở thành động lực của nền kinh tế thị trường định hướng XHCN"], "correct": 2, "shuffle": true, "exp": "✓ Cô chấm xanh đáp án C (HN TW 5 khóa XII tháng 5/2017 xác định kinh tế tư nhân trở thành một động lực quan trọng)."}, {"id": "t36", "group": "tn", "num": 86, "tag": "file TN · Slide 18 (phụ)", "q": "Đại hội đại biểu toàn quốc lần thứ VI (1986) của Đảng bầu đồng chí nào làm Tổng Bí thư?", "options": ["Đồng chí Lê Duẩn", "Đồng chí Trường Chinh", "Đồng chí Nguyễn Văn Linh", "Đồng chí Đỗ Mười"], "correct": 2, "shuffle": true, "exp": "Đại hội VI (12/1986) bầu đồng chí Nguyễn Văn Linh làm Tổng Bí thư của Đảng."}, {"id": "t37", "group": "tn", "num": 87, "tag": "file TN · Slide 18 (phụ)", "q": "Đại hội đại biểu toàn quốc lần thứ VIII (1996) của Đảng bầu đồng chí nào làm Tổng Bí thư?", "options": ["Đồng chí Nguyễn Văn Linh", "Đồng chí Đỗ Mười", "Đồng chí Lê Khả Phiêu", "Đồng chí Nông Đức Mạnh"], "correct": 1, "shuffle": true, "exp": "Đại hội VIII (6/1996) bầu lại đồng chí Đỗ Mười làm Tổng Bí thư (đến Hội nghị TW 4 khóa VIII tháng 12/1997 bầu đồng chí Lê Khả Phiêu)."}, {"id": "t38", "group": "tn", "num": 88, "tag": "file TN · Slide 18 (phụ)", "q": "Đại hội lần thứ VI của Đảng (1986) đưa ra mấy nhóm chính sách xã hội để chăm lo cuộc sống cho người dân?", "options": ["3 nhóm", "4 nhóm", "5 nhóm", "6 nhóm"], "correct": 1, "shuffle": true, "exp": "4 nhóm chính sách xã hội: (1) Kế hoạch hóa dân số, giải quyết việc làm; (2) Thực hiện công bằng xã hội; (3) Chăm lo giáo dục, y tế, văn hóa; (4) Chính sách bảo trợ xã hội."}, {"id": "t39", "group": "tn", "num": 89, "tag": "file TN · Slide 18 (phụ)", "q": "Việt Nam và Hoa Kỳ bình thường hóa quan hệ vào tháng/năm nào?", "options": ["Tháng 2/1994", "Tháng 7/1995", "Tháng 11/1991", "Tháng 1/2007"], "correct": 1, "shuffle": true, "exp": "Tháng 7/1995 (tuyên bố ngày 11/7/1995, thiết lập ngày 12/7/1995). Lưu ý: 2/1994 là Mỹ bỏ cấm vận."}, {"id": "t40", "group": "tn", "num": 90, "tag": "file TN · Slide 18 (phụ)", "q": "Việt Nam gia nhập Hiệp hội các quốc gia Đông Nam Á (ASEAN) vào ngày/tháng/năm nào?", "options": ["28/7/1995", "11/7/1995", "28/7/1992", "11/1/2007"], "correct": 0, "shuffle": true, "exp": "Ngày 28/7/1995, Việt Nam chính thức gia nhập ASEAN và trở thành thành viên thứ 7."}]</script>
+<script>
+'use strict';
+const ALL = JSON.parse(document.getElementById('qdata').textContent);
+const BY_ID = Object.fromEntries(ALL.map(q => [q.id, q]));
+const STORE = 'suDang90-instant-v1';
+
+let state = { filter: 'all', idx: 0, shuffle: false, answers: {}, optOrder: {}, order: null };
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
+  if (saved && saved.answers) state = { ...state, ...saved };
+} catch (e) {}
+
+function save() {
+  try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {}
+}
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function shuffleArr(a) {
+  a = [...a];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function getOptOrder(q) {
+  if (!state.shuffle || !q.shuffle) return [0, 1, 2, 3];
+  if (!state.optOrder[q.id]) state.optOrder[q.id] = shuffleArr([0, 1, 2, 3]);
+  return state.optOrder[q.id];
+}
+
+function getFilteredIds() {
+  let list = ALL;
+  if (state.filter === 'gemini') list = ALL.filter(q => q.group === 'gemini');
+  else if (state.filter === 'tn') list = ALL.filter(q => q.group === 'tn');
+  else if (state.filter === 'wrong') list = ALL.filter(q => {
+    const ans = state.answers[q.id];
+    return ans !== undefined && ans !== q.correct;
+  });
+  const ids = list.map(q => q.id);
+  if (state.shuffle && state.order && state.order.filter === state.filter) {
+    const set = new Set(ids);
+    const kept = state.order.ids.filter(id => set.has(id));
+    const missing = ids.filter(id => !kept.includes(id));
+    return [...kept, ...missing];
+  }
+  return ids;
+}
+
+function setFilter(f) {
+  state.filter = f;
+  state.idx = 0;
+  if (state.shuffle) {
+    state.order = { filter: f, ids: shuffleArr(getFilteredIdsNoOrder(f)) };
+  }
+  save();
+  render();
+}
+
+function getFilteredIdsNoOrder(f) {
+  if (f === 'gemini') return ALL.filter(q => q.group === 'gemini').map(q => q.id);
+  if (f === 'tn') return ALL.filter(q => q.group === 'tn').map(q => q.id);
+  if (f === 'wrong') return ALL.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.correct).map(q => q.id);
+  return ALL.map(q => q.id);
+}
+
+function toggleShuffle() {
+  state.shuffle = !state.shuffle;
+  state.idx = 0;
+  state.optOrder = {};
+  if (state.shuffle) {
+    state.order = { filter: state.filter, ids: shuffleArr(getFilteredIdsNoOrder(state.filter)) };
+  } else {
+    state.order = null;
+  }
+  save();
+  render();
+}
+
+function choose(qid, origIdx) {
+  if (state.answers[qid] !== undefined) return;
+  state.answers[qid] = origIdx;
+  save();
+  render();
+}
+
+function retryOne(qid) {
+  delete state.answers[qid];
+  save();
+  render();
+}
+
+function gotoIdx(i) {
+  const ids = getFilteredIds();
+  if (i < 0 || i >= ids.length) return;
+  state.idx = i;
+  save();
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetCurrent() {
+  const ids = getFilteredIds();
+  if (!ids.length) return;
+  const label = state.filter === 'all' ? 'toàn bộ 90 câu' : state.filter === 'gemini' ? '50 câu Mã đề 104' : state.filter === 'tn' ? '40 câu Slide ôn tập' : 'các câu đang sai';
+  if (!confirm('Xóa đáp án đã chọn của ' + label + ' để làm lại?')) return;
+  ids.forEach(id => delete state.answers[id]);
+  state.idx = 0;
+  if (state.filter === 'wrong') state.filter = 'all';
+  save();
+  render();
+}
+
+function render() {
+  const wrongCount = ALL.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.correct).length;
+  const rightTotal = ALL.filter(q => state.answers[q.id] === q.correct).length;
+  const doneTotal = Object.keys(state.answers).length;
+
+  const tabs = [
+    ['all', 'Tất cả (90)'],
+    ['gemini', 'Mã đề 104 · Gemini (50)'],
+    ['tn', 'Slide ôn tập · file TN (40)'],
+    ['wrong', 'Câu sai (' + wrongCount + ')']
+  ];
+  document.getElementById('tabs').innerHTML = tabs.map(([k, lbl]) =>
+    `<button class="tab ${state.filter === k ? 'active' : ''}" onclick="setFilter('${k}')">${lbl}</button>`
+  ).join('');
+
+  document.getElementById('stats').innerHTML =
+    `<span class="pill ok">✓ Đúng: ${rightTotal}</span>` +
+    `<span class="pill bad">✕ Sai: ${wrongCount}</span>` +
+    `<span class="pill">Đã làm: ${doneTotal}/90</span>`;
+
+  document.getElementById('shuffleBtn').textContent = state.shuffle ? '🔀 Trộn câu: Bật' : '🔀 Trộn câu: Tắt';
+
+  const ids = getFilteredIds();
+  if (state.idx >= ids.length) state.idx = Math.max(0, ids.length - 1);
+
+  const box = document.getElementById('questionBox');
+  const mapEl = document.getElementById('qmap');
+  document.getElementById('mapSummary').textContent = ids.length ? `${state.idx + 1}/${ids.length}` : '0/0';
+
+  if (!ids.length) {
+    box.innerHTML = `<div class="empty"><h3>🎉 Không có câu sai nào!</h3><p>Bạn chưa có câu sai trong danh sách này. Chuyển sang tab <strong>Tất cả (90)</strong> để tiếp tục luyện tập.</p><button class="btn primary" onclick="setFilter('all')">Về tất cả 90 câu</button></div>`;
+    mapEl.innerHTML = '';
+    return;
+  }
+
+  const q = BY_ID[ids[state.idx]];
+  const order = getOptOrder(q);
+  const chosen = state.answers[q.id];
+  const answered = chosen !== undefined;
+  const isRight = answered && chosen === q.correct;
+  const correctDisplayIdx = order.indexOf(q.correct);
+
+  const doneInView = ids.filter(id => state.answers[id] !== undefined).length;
+  const pct = Math.round(100 * doneInView / ids.length);
+
+  box.innerHTML = `
+    <div class="qmeta">
+      <span class="badge ${q.group === 'tn' ? 'tn' : ''}">${esc(q.tag)}</span>
+      <span style="font-size:13px;font-weight:700;color:var(--muted)">Câu ${state.idx + 1} / ${ids.length}</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <h2 class="qtext">${esc(q.q)}</h2>
+    <div class="options">
+      ${order.map((origIdx, dispIdx) => {
+        let cls = '';
+        if (answered) {
+          if (origIdx === q.correct) cls = 'right';
+          else if (origIdx === chosen) cls = 'wrong';
+        }
+        return `<button class="opt ${cls}" ${answered ? 'disabled' : ''} onclick="choose('${q.id}', ${origIdx})">
+          <span class="ltr">${'ABCD'[dispIdx]}</span>
+          <span>${esc(q.options[origIdx])}</span>
+        </button>`;
+      }).join('')}
+    </div>
+    ${answered ? `
+      <div class="feedback ${isRight ? '' : 'bad'}">
+        <strong>${isRight ? '✓ Chính xác!' : '✕ Chưa đúng — Đáp án đúng là ' + 'ABCD'[correctDisplayIdx]}</strong>
+        <div>${esc(q.exp)}</div>
+      </div>
+    ` : ''}
+    <div class="nav-row">
+      <button class="btn" ${state.idx === 0 ? 'disabled' : ''} onclick="gotoIdx(${state.idx - 1})">← Câu trước</button>
+      <div style="display:flex;gap:6px">
+        ${answered ? `<button class="btn" onclick="retryOne('${q.id}')">Làm lại câu này</button>` : ''}
+        <button class="btn primary" ${state.idx === ids.length - 1 ? 'disabled' : ''} onclick="gotoIdx(${state.idx + 1})">Câu tiếp →</button>
+      </div>
+    </div>
+  `;
+
+  mapEl.innerHTML = ids.map((id, i) => {
+    const item = BY_ID[id];
+    const ans = state.answers[id];
+    const st = ans === undefined ? '' : (ans === item.correct ? 'ok' : 'bad');
+    return `<button class="qdot ${i === state.idx ? 'cur' : ''} ${st}" onclick="gotoIdx(${i})">${i + 1}</button>`;
+  }).join('');
+}
+
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const ids = getFilteredIds();
+  if (!ids.length) return;
+  const q = BY_ID[ids[state.idx]];
+  if (/^[a-d]$/i.test(e.key) && state.answers[q.id] === undefined) {
+    e.preventDefault();
+    const dispIdx = 'abcd'.indexOf(e.key.toLowerCase());
+    const order = getOptOrder(q);
+    choose(q.id, order[dispIdx]);
+  } else if (e.key === 'ArrowRight') {
+    e.preventDefault();
+    gotoIdx(state.idx + 1);
+  } else if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    gotoIdx(state.idx - 1);
+  }
+});
+
+render();
+</script>
+</body>
+</html>
